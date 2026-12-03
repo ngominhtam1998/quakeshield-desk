@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuakeShield Desk — Open Agentic Disaster Readiness &amp; Privacy-First Hazard Vault</title>
+  <meta name="description" content="Open Agentic Web (MVP Profile 0.3) live seismic, river-flood, wildfire smoke &amp; NOAA alert desk with deny-by-default sly_data privacy vault, adaptive emergency UI, SHA-256 claim dossiers, and cross-origin peer bridge.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body data-regime="BASELINE">
+  <header class="site-header">
+    <div class="brand-wrap">
+      <div class="brand-badge">OAW MVP 0.3</div>
+      <div>
+        <h1>QuakeShield Desk</h1>
+        <p class="subtitle">Privacy-First Multi-Hazard Readiness, Adaptive Emergency UI &amp; SHA-256 Telemetry Peer</p>
+      </div>
+    </div>
+    <div class="header-links">
+      <a href="agent-manifest.json" target="_blank">agent-manifest.json</a>
+      <a href="quakeshield_desk.network.json" target="_blank">.network.json</a>
+      <a href=".well-known/agent-card.json" target="_blank">A2A Card</a>
+      <a href="bridge/bridge-actions.js" target="_blank">Peer Bridge (4 Public Reads)</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Adaptive Threat Regime Banner -->
+    <section id="regime-banner" class="regime-banner" aria-live="polite"></section>
+
+    <div class="toolbar">
+      <div class="control-group">
+        <label for="region-select">Monitor Global Region (Live Public APIs, Zero Key):</label>
+        <div class="row">
+          <select id="region-select"></select>
+          <button id="btn-live-scan" type="button" class="btn-primary">Scan Live Telemetry</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="label-inline">Test Spec §7 Adaptive UI Layout:</span>
+        <div class="regime-switcher" role="group" aria-label="Adaptive UI regime preview">
+          <button type="button" data-preview-regime="LIVE" class="btn-chip">Live Data</button>
+          <button type="button" data-preview-regime="ADVISORY" class="btn-chip">Advisory</button>
+          <button type="button" data-preview-regime="WATCH" class="btn-chip">Watch</button>
+          <button type="button" data-preview-regime="EMERGENCY" class="btn-chip">Emergency</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="custom-coords-panel">
+      <summary>Enter Custom Latitude / Longitude (Quantized to 0.1° ~11 km Privacy Cell Before Fetch)</summary>
+      <form id="custom-coords-form" class="inline-form">
+        <input id="custom-label" type="text" placeholder="Label (e.g. Home / Office)" value="Custom Site">
+        <input id="custom-lat" type="number" step="0.0001" min="-90" max="90" placeholder="Latitude" value="37.7749" required>
+        <input id="custom-lon" type="number" step="0.0001" min="-180" max="180" placeholder="Longitude" value="-122.4194" required>
+        <button type="submit" class="btn-secondary">Apply &amp; Scan</button>
+      </form>
+    </details>
+
+    <p id="live-status" class="live-status" role="status">Ready to scan live USGS, Open-Meteo GloFAS, Open-Meteo Air Quality, and NOAA/NWS telemetry.</p>
+
+    <!-- Primary Workspace Grid (dynamically reordered in WATCH / EMERGENCY regimes via CSS order) -->
+    <div class="adaptive-stack">
+      <!-- Block A: Live Scientific Telemetry -->
+      <section class="panel panel-telemetry" aria-labelledby="telemetry-heading">
+        <h2 id="telemetry-heading">Live Multi-Hazard Scientific Telemetry</h2>
+        <p class="panel-note">Direct browser CORS queries to official open scientific APIs. No API key, no backend proxy, zero fabricated numbers. Other Open Agentic Websites can invoke these 4 read-only feeds via our <code>bridge/action-bridge.html</code> (<code>callerOrigins: ["*"]</code>).</p>
+        <div id="telemetry-cards" class="telemetry-cards"></div>
+        <div id="telemetry-seal-box" class="seal-box"></div>
+      </section>
+
+      <!-- Block B: Adaptive 72-Hour Readiness & Go-Bag -->
+      <section class="panel panel-readiness" aria-labelledby="readiness-heading">
+        <h2 id="readiness-heading">72-Hour Household Readiness &amp; Emergency Go-Bag</h2>
+        <div id="readiness-summary"></div>
+        <ul id="gobag-list" class="gobag-list"></ul>
+      </section>
+
+      <!-- Block C: Deny-by-Default sly_data Vault & Egress Firewall -->
+      <section class="panel panel-privacy" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">Browser-Local Private Vault (<code>sly_data</code>) &amp; Egress PII Firewall</h2>
+        <p class="panel-note">Your street address, insurance policy number, medical needs, and exact GPS never leave this tab. Every outbound API query or cross-origin peer request passes through our deterministic code firewall and 0.1° coordinate quantizer.</p>
+        <div id="privacy-diff-box" class="privacy-diff-box"></div>
+
+        <details class="vault-editor">
+          <summary>Edit Browser-Local Household Vault (Stored Locally Only)</summary>
+          <form id="vault-form" class="vault-grid">
+            <label>Street Address (Private) <input id="sly-address" type="text"></label>
+            <label>Household Size <input id="sly-members" type="number" min="1" max="30"></label>
+            <label>Medical Dependencies (comma-separated) <input id="sly-meds" type="text"></label>
+            <label>Infant / Child Evacuation Gear <input id="sly-infant" type="text"></label>
+            <label>Insurance Carrier <input id="sly-carrier" type="text"></label>
+            <label>Insurance Policy ID (Private) <input id="sly-policy" type="text"></label>
+            <label>Deductible (USD) <input id="sly-deductible" type="number" min="0"></label>
+            <label>Emergency Contact (Private) <input id="sly-contact" type="text"></label>
+            <button type="submit" class="btn-secondary">Save Locally in Browser</button>
+          </form>
+        </details>
+
+        <form id="egress-test-form" class="egress-test-form">
+          <label for="egress-draft">Test Code-Enforced Egress Firewall (try pasting your street address, phone, or policy ID):</label>
+          <div class="row">
+            <input id="egress-draft" type="text" value="Check recall for Graco Pack 'n Play at 742 Evergreen Terrace, Apt 4B policy PMQ-9941-8820-CA">
+            <button type="submit" class="btn-secondary">Inspect Outbound Bytes</button>
+          </div>
+          <div id="egress-test-result" class="egress-result"></div>
+        </form>
+      </section>
+
+      <!-- Block D: Tamper-Evident SHA-256 Claim & Readiness Dossier (Irreversible Action) -->
+      <section class="panel panel-dossier" aria-labelledby="dossier-heading">
+        <h2 id="dossier-heading">Tamper-Evident SHA-256 Readiness &amp; Claim Evidence Dossier</h2>
+        <p class="panel-note">Binds live official USGS / GloFAS / Open-Meteo / NOAA telemetry hashes + your egress privacy proof into a downloadable JSON receipt. Marked <code>irreversible</code> so the AI assistant always requires explicit visitor confirmation.</p>
+        <form id="dossier-form" class="dossier-form">
+          <input id="dossier-title" type="text" placeholder="Dossier title (e.g. Bay Area M4.2 Post-Quake Evidence)" value="Household Multi-Hazard Readiness & Evidence Snapshot" required>
+          <textarea id="dossier-note" rows="2" placeholder="Observed conditions or property notes (any accidental PII is auto-redacted from the public evidence hash)"></textarea>
+          <label class="checkbox-inline">
+            <input id="dossier-include-local" type="checkbox">
+            Attach local-only unredacted insurance appendix to downloaded file (never sent to peers)
+          </label>
+          <button type="submit" class="btn-primary">Seal SHA-256 Dossier</button>
+        </form>
+        <div id="locked-dossiers-list"></div>
+      </section>
+    </div>
+
+    <!-- Cross-Origin Peer Ecosystem Directory -->
+    <section class="panel panel-peers" aria-labelledby="peers-heading">
+      <h2 id="peers-heading">Interconnected Open Agentic Web Peers (Verified via <code>check_partner.mjs</code>)</h2>
+      <p class="panel-note">Every external peer lives on an independent origin and requires an explicit interactive Consent Card before contact. Your LLM key and private <code>sly_data</code> are never shared with peers.</p>
+      <div class="peer-cards">
+        <article class="peer-card">
+          <h3>Recalled? <span class="badge ok">Cross-Origin Bridge</span></h3>
+          <p>Checks infant/child evacuation gear (cribs, car seats, carriers) against 3,339 official U.S. CPSC &amp; Health Canada recalls.</p>
+          <a href="https://chen931222.github.io/recalled/" target="_blank" rel="noopener">chen931222.github.io/recalled ↗</a>
+        </article>
+        <article class="peer-card">
+          <h3>Plainly <span class="badge ok">Cross-Origin Agent</span></h3>
+          <p>Explains complex insurance notices, relief letters, or policy clauses in plain everyday words after PII redaction.</p>
+          <a href="https://sainath998.github.io/plainly-agent/" target="_blank" rel="noopener">sainath998.github.io/plainly-agent ↗</a>
+        </article>
+        <article class="peer-card">
+          <h3>NetTriage <span class="badge ok">Cross-Origin Agent</span></h3>
+          <p>Diagnoses whether post-hazard connectivity loss is local Wi-Fi, device, DNS, or ISP outage directly in the browser.</p>
+          <a href="https://nettriage.nettriage.workers.dev/" target="_blank" rel="noopener">nettriage.nettriage.workers.dev ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Official Open Agentic Web Browser Runtime Assistant Mount -->
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask QuakeShield Desk (Portable Neuro SAN Browser Runtime)</h2>
+      <p>Run the 3-agent Open Agentic Web network directly in your browser using Mozilla Otari, OpenRouter, OpenAI, or any CORS-enabled LLM router (BYOK). Grounded exclusively in live telemetry &amp; site actions.</p>
+      <p class="assistant-note">Your messages and agent-safe page state go only to the LLM provider you choose in the settings below. Private <code>sly_data</code> fields stay redacted, peer calls ask for explicit consent first, and irreversible actions require your confirmation.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the live telemetry workbench above directly without an API key.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>QuakeShield Desk</strong> · Open Agentic Web Challenge (MVP Profile 0.3) · 100% static browser-executed multi-agent site · MIT License · Not a substitute for official government evacuation orders (call local emergency services in life-threatening situations).</p>
+  </footer>
+</body>
+</html>

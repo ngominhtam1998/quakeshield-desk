@@ -1,0 +1,32 @@
+{
+  "name": "QuakeShield Desk",
+  "description": "Open Agentic Web (MVP Profile 0.3) live multi-hazard seismic, river-flood, wildfire-smoke AQI, and NOAA CAP telemetry & privacy-first readiness desk. Exposes 4 public CORS-backed read-only actions via nsdeploy-actions-v1 bridge.",
+  "url": "https://ngominhtam1998.github.io/quakeshield-desk/",
+  "version": "1.0.0",
+  "protocolVersion": "0.3",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "live-multi-hazard-telemetry",
+      "name": "Live Multi-Hazard Scientific Telemetry & SHA-256 Seal",
+      "description": "Queries live USGS Earthquake GeoJSON, Open-Meteo GloFAS river flood forecasts, Open-Meteo wildfire smoke AQI, and NOAA/NWS CAP alerts on a coarse 0.1-degree privacy grid and signs a Web Crypto SHA-256 Telemetry Seal.",
+      "tags": ["usgs", "earthquake", "flood", "aqi", "noaa", "sha256"]
+    },
+    {
+      "id": "privacy-preserving-readiness",
+      "name": "Browser-Local 72-Hour Readiness & Claim Dossier",
+      "description": "Computes household water, food, medical cold-chain, and insurance evidence checklists locally inside deny-by-default sly_data without transmitting PII."
+    }
+  ],
+  "openAgenticWeb": {
+    "manifestUrl": "https://ngominhtam1998.github.io/quakeshield-desk/agent-manifest.json",
+    "networkUrl": "https://ngominhtam1998.github.io/quakeshield-desk/quakeshield_desk",
+    "bridgeUrl": "https://ngominhtam1998.github.io/quakeshield-desk/bridge/action-bridge.html"
+  }
+}

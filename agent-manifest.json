@@ -1,0 +1,95 @@
+{
+  "brand": "QuakeShield Desk",
+  "networks": [
+    {
+      "name": "quakeshield_desk",
+      "front_man": "readiness_coordinator",
+      "hocon": "./quakeshield_desk.network.json",
+      "description": "Privacy-first disaster readiness, live USGS/GloFAS/Open-Meteo/NOAA multi-hazard telemetry, and SHA-256 insurance claim dossier assistant.",
+      "tags": [
+        "agentified-website",
+        "disaster-readiness",
+        "social-good",
+        "privacy-preserving",
+        "live-telemetry"
+      ],
+      "sample_queries": [
+        "Scan live earthquakes, river flood discharge, wildfire smoke AQI, and NOAA alerts for my active region.",
+        "Mark my 72-hour water supply and N95 respirators as packed in the Go-Bag.",
+        "Seal a tamper-evident SHA-256 claim and readiness dossier for my current scan.",
+        "Ask peer site Recalled? whether my infant portable crib or car seat has any active safety recalls without sharing my address.",
+        "Can you dispatch an ambulance or file a claim directly with my insurance company?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://chen931222.github.io",
+    "https://sainath998.github.io",
+    "https://nettriage.nettriage.workers.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only explicitly verified peer origins after visitor approval on an interactive Consent Card. Private household sly_data is deny-by-default and never forwarded."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "quakeshield_desk",
+    "front_man": "readiness_coordinator",
+    "available": false,
+    "reason": "This is a static GitHub Pages bundle; cross-origin agents call our 4 public live telemetry reads through ./bridge/action-bridge.html."
+  },
+  "theme": {
+    "primary": "#0f52ba"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "quakeshield_desk",
+        "front_man": "readiness_coordinator",
+        "aliases": [
+          "quakeshield_desk",
+          "readiness_coordinator",
+          "hazard_telemetry"
+        ],
+        "url": "quakeshield_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "run_live_hazard_scan",
+      "get_live_earthquakes",
+      "get_river_flood_risk",
+      "get_air_wildfire_aqi",
+      "get_official_alerts",
+      "inspect_egress_payload",
+      "set_monitoring_region",
+      "update_go_bag_item",
+      "lock_signed_claim_dossier",
+      "reset_household_vault"
+    ]
+  }
+}

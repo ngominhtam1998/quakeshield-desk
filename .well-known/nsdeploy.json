@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "quakeshield_desk",
+      "front_man": "readiness_coordinator",
+      "aliases": [
+        "quakeshield_desk",
+        "readiness_coordinator",
+        "hazard_telemetry"
+      ],
+      "url": "quakeshield_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
