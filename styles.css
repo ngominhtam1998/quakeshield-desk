@@ -204,8 +204,11 @@ body[data-regime="EMERGENCY"] .panel-privacy { order: 4; }
 
 .telemetry-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem;
+}
+@media (max-width: 680px) {
+  .telemetry-cards { grid-template-columns: 1fr; }
 }
 .card {
   background: var(--surface-alt);
